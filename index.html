@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sheetal Singh — Engineering Lead & Backend Architect</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --surface-light: rgba(226, 232, 240, 0.08);
+    --surface-medium: rgba(226, 232, 240, 0.12);
+    --surface-bright: rgba(226, 232, 240, 0.15);
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --accent-primary: #60a5fa;
+    --accent-secondary: #34d399;
+    --accent-warm: #fbbf24;
+    --accent-danger: #f87171;
+    --border-light: rgba(226, 232, 240, 0.1);
+    --border-medium: rgba(226, 232, 240, 0.15);
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5);
+    --glass-bg: rgba(30, 41, 59, 0.7);
+    --glass-border: rgba(226, 232, 240, 0.1);
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  }
+  
+  html { scroll-behavior: smooth; }
+  
+  body {
+    font-family: var(--font-body);
+    background: linear-gradient(135deg, #0f172a 0%, #1a1f35 50%, #0f172a 100%);
+    background-attachment: fixed;
+    color: var(--text-primary);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 50%, rgba(96, 165, 250, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(52, 211, 153, 0.06) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+  
+  ::-webkit-scrollbar-track {
+    background: rgba(15, 23, 42, 0.5);
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: rgba(96, 165, 250, 0.4);
+    border-radius: 5px;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(96, 165, 250, 0.6);
+  }
+  
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+    height: 70px;
+    animation: slideDown 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  }
+  
+  @keyframes slideDown {
+    from {
+      transform: translateY(-20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+  
+  .nav-name {
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+  }
+  
+  .nav-links {
+    display: flex;
+    gap: 32px;
+  }
+  
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    position: relative;
+  }
+  
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-primary);
+    transition: width 0.3s ease;
+  }
+  
+  .nav-links a:hover {
+    color: var(--accent-primary);
+  }
+  
+  .nav-links a:hover::after {
+    width: 100%;
+  }
+  
+  .container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 5%;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .hero {
+    padding: 80px 5% 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 60px;
+    align-items: center;
+    animation: fadeInUp 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s both;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .hero-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+  
+  .hero h1 {
+    font-family: var(--font-display);
+    font-size: clamp(42px, 8vw, 64px);
+    line-height: 1.1;
+    margin-bottom: 16px;
+    font-weight: 800;
+    letter-spacing: -1px;
+  }
+  
+  .hero h1 em {
+    font-style: italic;
+    background: linear-gradient(135deg, var(--accent-warm) 0%, var(--accent-danger) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .hero-sub {
+    font-size: 15.5px;
+    color: var(--text-secondary);
+    max-width: 520px;
+    line-height: 1.8;
+    margin-bottom: 28px;
+    font-weight: 400;
+  }
+  
+  .hero-contacts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 11px;
+  }
+  
+  .contact-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--surface-medium);
+    border: 1px solid var(--border-medium);
+    border-radius: 100px;
+    padding: 10px 16px;
+    font-size: 13px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    backdrop-filter: blur(8px);
+    cursor: pointer;
+  }
+  
+  .contact-pill:hover {
+    background: var(--surface-bright);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(96, 165, 250, 0.25);
+  }
+  
+  .contact-pill i {
+    font-size: 14px;
+  }
+  
+  .hero-photo-wrap {
+    width: 160px;
+    height: 160px;
+    border-radius: 20px;
+    border: 2px solid var(--border-medium);
+    box-shadow: 0 20px 40px rgba(96, 165, 250, 0.2);
+    flex-shrink: 0;
+    animation: floatIn 0.8s ease-in-out;
+    overflow: hidden;
+    background: var(--surface-medium);
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    transform: scale(1.4);
+    transform-origin: center 20%;
+    display: block;
+  }
+  
+  @keyframes floatIn {
+    from {
+      opacity: 0;
+      transform: scale(0.8) translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  
+  section {
+    padding: 60px 0 0;
+    animation: fadeIn 0.8s ease;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+    animation: fadeInLeft 0.6s ease 0.3s both;
+  }
+  
+  @keyframes fadeInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  .section-tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-primary);
+    background: linear-gradient(135deg, rgba(96, 165, 250, 0.15) 0%, rgba(52, 211, 153, 0.1) 100%);
+    border: 1px solid rgba(96, 165, 250, 0.3);
+    border-radius: 6px;
+    padding: 6px 12px;
+    backdrop-filter: blur(8px);
+    white-space: nowrap;
+  }
+  
+  .section-line {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--border-medium) 0%, transparent 100%);
+  }
+  
+  .objective-box {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-medium);
+    border-left: 3px solid var(--accent-secondary);
+    border-radius: 12px;
+    padding: 24px 28px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+  }
+  
+  .objective-box:hover {
+    border-left-color: var(--accent-primary);
+    background: var(--surface-bright);
+    transform: translateX(4px);
+  }
+  
+  .exp-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-medium);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: slideInCard 0.6s ease forwards;
+  }
+  
+  @keyframes slideInCard {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .exp-card:nth-child(1) { animation-delay: 0.1s; }
+  .exp-card:nth-child(2) { animation-delay: 0.2s; }
+  
+  .exp-card:hover {
+    border-color: var(--accent-warm);
+    background: var(--surface-bright);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(251, 191, 36, 0.15);
+  }
+  
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  
+  .exp-title {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-primary);
+  }
+  
+  .exp-date {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.15) 0%, rgba(251, 191, 36, 0.08) 100%);
+    padding: 5px 12px;
+    border-radius: 100px;
+    border: 1px solid rgba(251, 191, 36, 0.2);
+  }
+  
+  .exp-role {
+    font-size: 14px;
+    color: var(--accent-primary);
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  
+  .exp-card ul {
+    padding-left: 20px;
+  }
+  
+  .exp-card li {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+    line-height: 1.7;
+  }
+  
+  .achievements-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+  
+  .achievement-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-medium);
+    border-radius: 12px;
+    padding: 22px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: slideInCard 0.6s ease forwards;
+  }
+  
+  .achievement-card:nth-child(1) { animation-delay: 0.1s; }
+  .achievement-card:nth-child(2) { animation-delay: 0.2s; }
+  .achievement-card:nth-child(3) { animation-delay: 0.3s; }
+  .achievement-card:nth-child(4) { animation-delay: 0.4s; }
+  
+  .achievement-card:hover {
+    border-color: var(--accent-primary);
+    background: var(--surface-bright);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(96, 165, 250, 0.2);
+  }
+  
+  .achievement-num {
+    font-size: 28px;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--accent-warm) 0%, var(--accent-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+  
+  .achievement-label {
+    font-size: 13px;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+  
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  
+  .proj-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-medium);
+    border-radius: 12px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: slideInCard 0.6s ease forwards;
+  }
+  
+  .proj-card:nth-child(1) { animation-delay: 0.1s; }
+  .proj-card:nth-child(2) { animation-delay: 0.2s; }
+  .proj-card:nth-child(3) { animation-delay: 0.3s; }
+  
+  .proj-card:hover {
+    border-color: var(--accent-primary);
+    background: var(--surface-bright);
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(96, 165, 250, 0.25);
+  }
+  
+  .proj-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+  
+  .proj-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(96, 165, 250, 0.2) 0%, rgba(52, 211, 153, 0.2) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+  }
+  
+  .proj-icon i {
+    color: var(--accent-primary);
+    font-size: 18px;
+  }
+  
+  .proj-year {
+    font-size: 12px;
+    color: var(--text-muted);
+    background: var(--surface-medium);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--border-light);
+  }
+  
+  .proj-name {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-primary);
+  }
+  
+  .proj-stack {
+    font-size: 12px;
+    color: var(--accent-warm);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  
+  .proj-desc ul {
+    padding-left: 16px;
+  }
+  
+  .proj-desc li {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 6px;
+  }
+  
+  .edu-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-medium);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 14px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 6px 20px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: slideInCard 0.6s ease forwards;
+  }
+  
+  .edu-card:nth-child(1) { animation-delay: 0.1s; }
+  .edu-card:nth-child(2) { animation-delay: 0.2s; }
+  
+  .edu-card:hover {
+    border-color: var(--accent-primary);
+    background: var(--surface-bright);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(96, 165, 250, 0.2);
+  }
+  
+  .edu-card .inst {
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--text-primary);
+  }
+  
+  .edu-card .degree {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-top: 4px;
+  }
+  
+  .edu-card .year {
+    font-size: 13px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    text-align: right;
+  }
+  
+  .badge {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(96, 165, 250, 0.2) 0%, rgba(52, 211, 153, 0.2) 100%);
+    color: var(--accent-primary);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 100px;
+    margin-top: 9px;
+    border: 1px solid rgba(96, 165, 250, 0.3);
+  }
+  
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+  }
+  
+  .skill-group {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-medium);
+    border-radius: 12px;
+    padding: 20px 22px;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    animation: slideInCard 0.6s ease forwards;
+  }
+  
+  .skill-group:nth-child(1) { animation-delay: 0.1s; }
+  .skill-group:nth-child(2) { animation-delay: 0.2s; }
+  .skill-group:nth-child(3) { animation-delay: 0.3s; }
+  .skill-group:nth-child(4) { animation-delay: 0.4s; }
+  .skill-group:nth-child(5) { animation-delay: 0.5s; }
+  
+  .skill-group:hover {
+    border-color: var(--accent-primary);
+    background: var(--surface-bright);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(96, 165, 250, 0.2);
+  }
+  
+  .skill-group-title {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent-secondary);
+    margin-bottom: 14px;
+  }
+  
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  
+  .tag {
+    background: var(--surface-medium);
+    color: var(--text-secondary);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 12px;
+    border-radius: 100px;
+    border: 1px solid var(--border-light);
+    transition: all 0.3s ease;
+    cursor: default;
+  }
+  
+  .tag:hover {
+    background: var(--surface-bright);
+    border-color: var(--accent-primary);
+    color: var(--accent-primary);
+    transform: scale(1.05);
+  }
+  
+  .leadership-box {
+    background: var(--glass-bg);
+    border: 1px solid var(--border-medium);
+    border-left: 3px solid var(--accent-warm);
+    border-radius: 12px;
+    padding: 24px 28px;
+    color: var(--text-secondary);
+    font-size: 15px;
+    line-height: 1.8;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    margin-bottom: 16px;
+  }
+  
+  .leadership-box:hover {
+    border-left-color: var(--accent-primary);
+    background: var(--surface-bright);
+    transform: translateX(4px);
+  }
+  
+  .leadership-box ul {
+    padding-left: 20px;
+    margin-top: 12px;
+  }
+  
+  .leadership-box li {
+    margin-bottom: 8px;
+  }
+  
+  footer {
+    margin-top: 80px;
+    border-top: 1px solid var(--border-light);
+    padding: 40px 5%;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-muted);
+    background: var(--glass-bg);
+    backdrop-filter: blur(8px);
+  }
+  
+  footer a {
+    color: var(--accent-primary);
+    text-decoration: none;
+    transition: all 0.3s ease;
+  }
+  
+  footer a:hover {
+    color: var(--accent-secondary);
+    text-decoration: underline;
+  }
+  
+  @media (max-width: 768px) {
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 40px;
+      padding: 60px 5% 40px;
+    }
+    
+    .hero-photo-wrap {
+      display: none;
+    }
+    
+    .nav-links {
+      display: none;
+    }
+    
+    .hero h1 {
+      font-size: 36px;
+    }
+    
+    .edu-card {
+      grid-template-columns: 1fr;
+    }
+    
+    .achievements-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+    
+    .skills-grid {
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    }
+    
+    section {
+      padding: 40px 0 0;
+    }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <span class="nav-name">Sheetal Singh</span>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#achievements">Achievements</a>
+    <a href="#projects">Projects</a>
+    <a href="#education">Education</a>
+    <a href="#skills">Skills</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="hero-label">Backend Engineer & Architect · Mumbai, India</div>
+    <h1>Sheetal<br><em>Singh</em></h1>
+    <p class="hero-sub">Engineering Lead specializing in high-volume transaction processing and scalable backend systems. Expert in NodeJS, .NET, and distributed architecture with 3+ years of production experience.</p>
+    <div class="hero-contacts">
+      <a href="tel:+918788633700" class="contact-pill"><i class="fa-solid fa-phone"></i> +91 8788633700</a>
+      <a href="mailto:tksheetal99@gmail.com" class="contact-pill"><i class="fa-solid fa-envelope"></i> Email</a>
+      <a href="https://linkedin.com/in/sheetalsingh01" class="contact-pill" target="_blank"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-photo-wrap"><img src="ctl.png" alt="Sheetal Singh" class="hero-photo"></div>
+</div>
+
+<div class="container">
+
+  <section id="about">
+    <div class="section-header"><span class="section-tag">About</span><div class="section-line"></div></div>
+    <div class="objective-box">Engineering Lead with proven expertise in designing and delivering fault-tolerant, high-throughput systems. Specializing in transaction processing, system architecture, and technical leadership. Passionate about solving complex backend challenges and mentoring engineering teams to deliver production-grade solutions at scale.</div>
+  </section>
+
+  <section id="experience">
+    <div class="section-header"><span class="section-tag">Experience</span><div class="section-line"></div></div>
+    
+    <div class="exp-card">
+      <div class="exp-header"><span class="exp-title">DronaHQ</span><span class="exp-date">Jan 2023 – Present</span></div>
+      <div class="exp-role">Engineering Lead · Mumbai</div>
+      <ul>
+        <li><strong>Loyalty Engine Architecture:</strong> Architected a configurable loyalty platform processing 50,000+ POS transactions/day, supporting cashback, tier progression, and rule-driven reward campaigns with real-time wallet reconciliation.</li>
+        <li><strong>Transaction Processing:</strong> Designed workflow with strong consistency guarantees, audit logging, and full event traceability achieving zero financial discrepancy across reward and payment events.</li>
+        <li><strong>Database Optimization:</strong> Optimized PostgreSQL and Oracle query execution plans and indexing strategies, reducing average API latency by 40% under peak load.</li>
+        <li><strong>Rule Engine:</strong> Built a rule evaluation framework with time-based, threshold-based, and status-driven logic, enabling marketing teams to configure promotions without engineering involvement.</li>
+        <li><strong>Async Processing:</strong> Implemented RabbitMQ async pipelines for report generation and bulk ingestion, cutting peak system contention by 35% and improving throughput significantly.</li>
+        <li><strong>Catalog Management:</strong> Built SKU-level catalogue management system with structured validation, retry mechanisms, and failure isolation maintaining 99.9% data accuracy.</li>
+        <li><strong>Analytics & Dashboards:</strong> Built analytics dashboards over multi-million-row datasets using server-side pagination, indexed queries, and aggregation strategies maintaining sub-2s load times.</li>
+        <li><strong>CRM Integration:</strong> Designed CRM workflow orchestration integrating Zoom, Google Meet, WhatsApp, and Calendly for automated scheduling and lead lifecycle management.</li>
+        <li><strong>Deployment & Infrastructure:</strong> Containerized and deployed services with Docker across UAT and PROD environments, maintaining 99.9% uptime SLA on Azure infrastructure.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="leadership">
+    <div class="section-header"><span class="section-tag">Leadership & Team</span><div class="section-line"></div></div>
+    
+    <div class="leadership-box">
+      <strong style="color: var(--text-primary);">Team Leadership</strong>
+      <ul>
+        <li>Led a team of 3-4 engineers as primary engineering lead, owning architecture reviews, sprint planning, code quality standards, and on-time delivery</li>
+        <li>Managed 3+ concurrent product tracks simultaneously ensuring alignment with business goals</li>
+        <li>Served as sole technical point of contact for stakeholder discussions, requirement finalization, and production escalations</li>
+        <li>Drove technical excellence through code reviews, mentoring, and knowledge sharing sessions</li>
+      </ul>
+    </div>
+    
+    <div class="leadership-box">
+      <strong style="color: var(--text-primary);">Platform Delivery</strong>
+      <ul>
+        <li>Delivered 2 business-critical platforms (Loyalty Engine + CRM) end-to-end with full ownership from system design through production stability</li>
+        <li>Managed self-hosted PostgreSQL clusters and web servers across UAT and PROD environments on Azure, maintaining 99.9% uptime SLA</li>
+        <li>Reduced deployment failures by 95% through infrastructure improvements and automation</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="section-header"><span class="section-tag">Key Metrics & Achievements</span><div class="section-line"></div></div>
+    <div class="achievements-grid">
+      <div class="achievement-card">
+        <div class="achievement-num">50K+</div>
+        <div class="achievement-label">Transactions/Day</div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-num">40%</div>
+        <div class="achievement-label">Latency Reduction</div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-num">99.9%</div>
+        <div class="achievement-label">Uptime SLA</div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-num">0</div>
+        <div class="achievement-label">Financial Discrepancies</div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-num">35%</div>
+        <div class="achievement-label">System Contention Reduced</div>
+      </div>
+      <div class="achievement-card">
+        <div class="achievement-num">3+</div>
+        <div class="achievement-label">Years Backend Leadership</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-header"><span class="section-tag">Key Projects & Initiatives</span><div class="section-line"></div></div>
+    <div class="projects-grid">
+      <div class="proj-card">
+        <div class="proj-top"><div class="proj-icon"><i class="fa-solid fa-wallet"></i></div><span class="proj-year">2023</span></div>
+        <div class="proj-name">Loyalty Engine</div>
+        <div class="proj-stack">NodeJS · PostgreSQL · RabbitMQ · Redis</div>
+        <div class="proj-desc"><ul>
+          <li>50,000+ POS transactions per day processing</li>
+          <li>Real-time wallet reconciliation and balance tracking</li>
+          <li>Rule-driven campaign management system</li>
+          <li>Zero financial discrepancy guarantee</li>
+          <li>Full audit logging and event traceability</li>
+        </ul></div>
+      </div>
+      
+      <div class="proj-card">
+        <div class="proj-top"><div class="proj-icon"><i class="fa-solid fa-database"></i></div><span class="proj-year">2023</span></div>
+        <div class="proj-name">Transaction Processing Pipeline</div>
+        <div class="proj-stack">.NET · Oracle · PostgreSQL · Async Workflows</div>
+        <div class="proj-desc"><ul>
+          <li>Strong consistency guarantees across transactions</li>
+          <li>Multi-database transaction coordination</li>
+          <li>Asynchronous processing with RabbitMQ</li>
+          <li>Query optimization reducing latency 40%</li>
+          <li>Comprehensive audit and compliance logging</li>
+        </ul></div>
+      </div>
+      
+      <div class="proj-card">
+        <div class="proj-top"><div class="proj-icon"><i class="fa-solid fa-chart-line"></i></div><span class="proj-year">2024</span></div>
+        <div class="proj-name">Analytics Dashboard & Reporting</div>
+        <div class="proj-stack">React · D3.js · PostgreSQL · Server-side Pagination</div>
+        <div class="proj-desc"><ul>
+          <li>Multi-million row dataset visualization</li>
+          <li>Sub-2 second load times at scale</li>
+          <li>Server-side pagination and aggregation</li>
+          <li>Real-time reporting capabilities</li>
+          <li>Custom metric calculations and KPIs</li>
+        </ul></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top"><div class="proj-icon"><i class="fa-solid fa-person-hiking"></i></div><span class="proj-year">2024</span></div>
+        <div class="proj-name">CRM Workflow Orchestration</div>
+        <div class="proj-stack">NodeJS · Zoom API · Google Calendar · WhatsApp · Calendly</div>
+        <div class="proj-desc"><ul>
+          <li>Automated meeting scheduling integration</li>
+          <li>Multi-platform communication channel</li>
+          <li>Lead lifecycle automation</li>
+          <li>Real-time notification system</li>
+          <li>Significant manual overhead reduction</li>
+        </ul></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top"><div class="proj-icon"><i class="fa-solid fa-box"></i></div><span class="proj-year">2024</span></div>
+        <div class="proj-name">SKU Catalog Management</div>
+        <div class="proj-stack">NodeJS · PostgreSQL · Redis · Validation Framework</div>
+        <div class="proj-desc"><ul>
+          <li>Structured data validation system</li>
+          <li>Automated retry mechanisms</li>
+          <li>Failure isolation strategies</li>
+          <li>99.9% data accuracy guarantee</li>
+          <li>Bulk ingestion and sync workflows</li>
+        </ul></div>
+      </div>
+
+      <div class="proj-card">
+        <div class="proj-top"><div class="proj-icon"><i class="fa-solid fa-ship"></i></div><span class="proj-year">2024</span></div>
+        <div class="proj-name">Infrastructure & Deployment</div>
+        <div class="proj-stack">Docker · Nginx · Azure · Let's Encrypt · CI/CD</div>
+        <div class="proj-desc"><ul>
+          <li>Containerized microservices architecture</li>
+          <li>SSL/TLS certification automation</li>
+          <li>Multi-environment deployment pipeline</li>
+          <li>95% reduction in deployment failures</li>
+          <li>99.9% uptime SLA maintenance</li>
+        </ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-header"><span class="section-tag">Education</span><div class="section-line"></div></div>
+    <div class="edu-card">
+      <div>
+        <div class="inst">Thakur Institute of Management Studies, Career Development & Research</div>
+        <div class="degree">Masters in Computer Application (MCA)</div>
+        <span class="badge">Sep 2021 – Jul 2023</span>
+      </div>
+      <div><div class="year">Mumbai, IN</div></div>
+    </div>
+    <div class="edu-card">
+      <div>
+        <div class="inst">Bhavan's College, University of Mumbai</div>
+        <div class="degree">Bachelor of Science in Information Technology</div>
+        <span class="badge">Jun 2018 – May 2021</span>
+      </div>
+      <div><div class="year">Mumbai, IN</div></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-header"><span class="section-tag">Technical Skills</span><div class="section-line"></div></div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-title">Backend & Languages</div>
+        <div class="tags">
+          <span class="tag">NodeJS</span>
+          <span class="tag">.NET</span>
+          <span class="tag">Python</span>
+          <span class="tag">REST APIs</span>
+          <span class="tag">Async Systems</span>
+          <span class="tag">Multithreading</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Distributed Systems</div>
+        <div class="tags">
+          <span class="tag">Microservices</span>
+          <span class="tag">Load Balancing</span>
+          <span class="tag">Circuit Breaker</span>
+          <span class="tag">Rate Limiting</span>
+          <span class="tag">Event-Driven</span>
+          <span class="tag">Message Queuing</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Database & Cache</div>
+        <div class="tags">
+          <span class="tag">PostgreSQL</span>
+          <span class="tag">Oracle DB</span>
+          <span class="tag">MongoDB</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">Redis</span>
+          <span class="tag">Query Optimization</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Messaging & Streaming</div>
+        <div class="tags">
+          <span class="tag">RabbitMQ</span>
+          <span class="tag">Async Pipelines</span>
+          <span class="tag">Event Streaming</span>
+          <span class="tag">Pub/Sub Pattern</span>
+          <span class="tag">Task Queues</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">DevOps & Cloud</div>
+        <div class="tags">
+          <span class="tag">Docker</span>
+          <span class="tag">Nginx</span>
+          <span class="tag">Azure</span>
+          <span class="tag">AWS</span>
+          <span class="tag">Jenkins</span>
+          <span class="tag">CI/CD</span>
+          <span class="tag">Linux</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Frontend & Tools</div>
+        <div class="tags">
+          <span class="tag">ReactJS</span>
+          <span class="tag">JavaScript</span>
+          <span class="tag">Bootstrap</span>
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-title">Practices & Methodologies</div>
+        <div class="tags">
+          <span class="tag">System Design</span>
+          <span class="tag">Code Review</span>
+          <span class="tag">Technical Documentation</span>
+          <span class="tag">High Availability</span>
+          <span class="tag">Agile/Scrum</span>
+          <span class="tag">TDD</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <p>Sheetal Singh · Mumbai, India · <a href="mailto:tksheetal99@gmail.com">tksheetal99@gmail.com</a> · <a href="https://linkedin.com/in/sheetalsingh01" target="_blank">LinkedIn</a></p>
+</footer>
+</body>
+</html>
